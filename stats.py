@@ -1,6 +1,10 @@
+def map_to_book(path_to_file, func):
+    with open(path_to_file) as file:
+        return func(file)
+    
 def num_words(file):
     sum = len(file.read().split())
-    return f"{sum} words found in the document"
+    return sum
 
 def get_book_text(file):
     return file.read()
@@ -14,3 +18,7 @@ def count_letters(file):
         else:
             dict[c] = 1
     return dict
+
+def get_sorted_alphabetical_dict(dictionary):
+    filtered_dict = {key for key in dictionary.items() if key[0].isalpha()}
+    return sorted(filtered_dict, reverse=True, key=lambda x:x[1])
